@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KALENDER HAID & NIFAS WANITA</title>
+    <style>
+        :root {
+            --bg-color: #fff5f7;
+            --primary-color: #6c4b5e;
+            --haid-color: #e05275;
+            --nifas-color: #9b5de5;
+            --istihadhah-color: #f15bb5;
+            --subur-color: #00bbf9;
+            --suci-color: #00f5d4;
+            --accent-pink: #ffb3c6;
+            --soft-card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #4a4a4a;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 4px dashed var(--accent-pink);
+            padding-bottom: 15px;
+            font-weight: 800;
+        }
+
+        h2 {
+            color: #fff;
+            padding: 12px;
+            margin-top: 0;
+            border-radius: 8px 8px 0 0;
+            font-size: 1.3rem;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, var(--primary-color), var(--haid-color));
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Panel Input & Hasil */
+        .interactive-panel {
+            background: var(--soft-card);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(224, 82, 117, 0.1);
+            margin-bottom: 30px;
+            border-top: 6px solid var(--haid-color);
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field-group label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+        }
+
+        .field-group input, .field-group select {
+            padding: 11px;
+            border: 1.5px solid var(--accent-pink);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background-color: #fff3f5;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .field-group input:focus, .field-group select:focus {
+            outline: none;
+            border-color: var(--haid-color);
+            box-shadow: 0 0 5px rgba(224, 82, 117, 0.3);
+        }
+
+        .field-group select:disabled {
+            background-color: #e9ecef;
+            color: #6c757d;
+            border-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Kotak Output Analisis */
+        .analysis-box {
+            background-color: #fffbfb;
+            border: 1.5px solid var(--accent-pink);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: inset 0 2px 6px rgba(224, 82, 117, 0.05);
+        }
+
+        .analysis-header {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-pink);
+            padding-bottom: 8px;
+        }
+
+        .dynamic-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Detail Poin */
+        .info-row {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--accent-pink);
+        }
+        .info-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Card Edukasi */
+        .card {
+            background: var(--soft-card);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(224, 82, 117, 0.1);
+        }
+
+        .card-haid h2 { background: linear-gradient(135deg, var(--haid-color), #f7a072); }
+        .card-nifas h2 { background: linear-gradient(135deg, var(--nifas-color), #c77dff); }
+        .card-istihadhah h2 { background: linear-gradient(135deg, var(--istihadhah-color), #ff85a1); }
+        .card-subur h2 { background: linear-gradient(135deg, var(--subur-color), #70e000); }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-body h3 {
+            color: var(--primary-color);
+            border-left: 4px solid var(--haid-color);
+            padding-left: 10px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        .card-body h3:first-child {
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid #ffe3e8;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #fff0f3;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        /* Swatch Warna Darah */
+        .swatch-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        .color-swatch {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid rgba(0,0,0,0.1);
+            display: inline-block;
+            vertical-align: middle;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .bg-haid { background-color: var(--haid-color); }
+        .bg-nifas { background-color: var(--nifas-color); }
+        .bg-istihadhah { background-color: var(--istihadhah-color); }
+        .bg-subur { background-color: var(--subur-color); color: #333; }
+        .bg-suci { background-color: #2980b9; }
+
+        ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .solution-box {
+            background-color: #fff9f2;
+            border-left: 5px solid #e67e22;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 6px;
+        }
+
+        .alert-box {
+            background-color: #fff0f0;
+            border-left: 5px solid #c00000;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #c00000;
+        }
+
+        /* STYLE BARU UNTUK KALENDER VISUAL DINAMIS */
+        .calendar-section {
+            margin-top: 25px;
+            border-top: 3px dashed var(--accent-pink);
+            padding-top: 20px;
+        }
+        .calendar-title {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .calendar-table th {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            font-size: 0.85rem;
+            padding: 10px 5px;
+        }
+        .calendar-table td {
+            text-align: center;
+            padding: 10px 5px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .status-cell {
+            padding: 4px 8px !important;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.75rem;
+            display: inline-block;
+            min-width: 80px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>KALENDER HAID & NIFAS WANITA</h1>
+
+    <!-- PANEL SIMULASI INTERAKTIF DAN PROYEKSI STATUS -->
+    <div class="interactive-panel">
+        <h3 style="margin-top:0; color: var(--primary-color); border-bottom: 2px solid var(--accent-pink); padding-bottom: 8px;">
+            🔍 Kolom Penentuan &amp; Cek Hasil Otomatis Wanita
+        </h3>
+        
+        <div class="panel-grid">
+            <div class="field-group">
+                <label>Pilih Kategori Kondisi Wanita:</label>
+                <select id="input_kategori" onchange="hitungOtomatis()">
+                    <option value="haid">Siklus Bulanan Biasa (Haid / Istihadhah)</option>
+                    <option value="nifas">Masa Pasca Melahirkan (Nifas)</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label>Tanggal Awal Keluar Darah:</label>
+                <input type="date" id="input_tanggal" onchange="hitungOtomatis()">
+            </div>
+            <div class="field-group">
+                <label>Jam Awal Keluar Darah:</label>
+                <input type="time" id="input_jam" value="08:00" onchange="hitungOtomatis()">
+            </div>
+            <div class="field-group">
+                <label>Jumlah Hari Keluar Darah:</label>
+                <input type="number" id="input_hari" min="0" step="any" placeholder="Contoh: 10 atau 0.5 (jika setengah hari)" oninput="hitungOtomatis()">
+            </div>
+            <div class="field-group">
+                <label>Jam Waktu Suci Bersih:</label>
+                <input type="time" id="input_jam_suci" value="16:00" onchange="hitungOtomatis()">
+            </div>
+            <div class="field-group">
+                <label>Pilihan Warna Darah Haid:</label>
+                <select id="input_warna_haid" onchange="hitungOtomatis()">
+                    <option value="hitam">Hitam Pekat & Kental (Sangat Kuat)</option>
+                    <option value="merah_tua">Merah Tua (Kuat / Normal)</option>
+                    <option value="merah_muda">Merah Muda & Encer (Lemah)</option>
+                    <option value="kuning">Kuning / Keruh / Flek (Sangat Lemah)</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label>Pilihan Warna Darah Nifas:</label>
+                <select id="input_warna_nifas" onchange="hitungOtomatis()">
+                    <option value="nifas_merah">Merah Segar / Darah Segar (Lochia Rubra)</option>
+                    <option value="nifas_coklat">Merah Kecoklatan & Berlendir (Lochia Sanguinolenta)</option>
+                    <option value="nifas_merah_muda">Merah Muda / Serosa Kekuningan (Lochia Serosa)</option>
+                    <option value="nifas_putih">Putih / Cairan Putih Keruh (Lochia Alba)</option>
+                </select>
+            </div>
+            <div id="box_siklus" class="field-group">
+                <label>Siklus Normal Bulanan (Hari):</label>
+                <input type="number" id="input_siklus" value="28" min="20" max="45" oninput="hitungOtomatis()">
+            </div>
+        </div>
+
+        <!-- OUTPUT PROYEKSI REAL-TIME -->
+        <div class="analysis-box">
+            <div class="analysis-header">📋 Lembar Kesimpulan Hasil Pemeriksaan Harian</div>
+            <div id="output_badge_container">
+                <span id="output_badge" class="dynamic-badge bg-suci">Menunggu Data Lengkap...</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">📅 Waktu Mulai Keluar Darah:</span> 
+                <span id="res_tgl_mulai">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">⏱️ Waktu Mulai Suci Bersih:</span> 
+                <span id="res_tgl_suci">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">🩸 Analisis Sifat &amp; Warna Darah Anda:</span> 
+                <div id="res_analisis_darah">-</div>
+            </div>
+            <div class="info-row">
+                <span class="info-label">🌸 Informasi Kondisi Tubuh:</span> 
+                <span id="res_masa_tubuh">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">🕌 Aturan Menjalankan Ibadah &amp; Beban Qadha Shalat/Puasa:</span> 
+                <div id="res_hukum_ibadah">-</div>
+            </div>
+            <div class="info-row">
+                <span class="info-label">💡 Langkah Koreksi &amp; Solusi Penyelesaian Singkat:</span> 
+                <div id="res_solusi" style="margin-top: 5px; color: #333;">-</div>
+            </div>
+
+            <!-- BAGIAN TAMBAHAN: TABEL JADWAL KALENDER LENGKAP -->
+            <div class="calendar-section" id="tabel_kalender_wrapper" style="display:none;">
+                <div class="calendar-title">📅 Rincian Jadwal Kalender &amp; Estimasi Waktu Berdasarkan Jam</div>
+                <div style="overflow-x:auto;">
+                    <table class="calendar-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 8%;">Hari Ke-</th>
+                                <th style="width: 25%;">Tanggal Kalender</th>
+                                <th style="width: 20%;">Jam Mulai s.d Selesai</th>
+                                <th style="width: 22%;">Label Status Fikih</th>
+                                <th style="width: 25%;">Keterangan &amp; Beban Ibadah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kalender_body">
+                            <!-- Baris diisi dinamis via Javascript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- BAGIAN A: PEMBAHASAN LENGKAP WANITA HAID & ISTIHADHAH             -->
+    <!-- ================================================================= -->
+    <div class="section-title">
+        <h2 style="margin:0; text-align:left;">BAGIAN A: PENJELASAN UNTUK WANITA HAID &amp; ISTIHADHAH</h2>
+    </div>
+
+    <div class="card card-haid">
+        <div class="card-body">
+            <h3>1. Pengertian Durasi &amp; Batasan Waktu Normal</h3>
+            <ul>
+                <li><strong>Masa Haid Normal:</strong> Umumnya wanita mengalami haid selama 6 hingga 8 hari. Batas paling sedikit adalah 24 jam (1 hari 1 malam) dan batas paling maksimal dalam hukum Islam adalah 15 hari 15 malam.</li>
+                <li><strong>Koreksi Fikih Melebihi Batas:</strong> Jika darah terus mengalir keluar melewati hari ke-15, maka kondisi tersebut sudah dianggap tidak normal dan hari ke-16 dinyatakan sebagai masa darah penyakit (Istihadhah).</li>
+                <li><strong>Masa Suci Bulanan:</strong> Jarak minimal rahim bersih terbebas dari darah sebelum menyambut masa haid berikutnya adalah 15 hari penuh.</li>
+            </ul>
+
+            <h3>2. Perumpamaan Kekuatan Warna Darah dalam Fikih Wanita</h3>
+            <p>Hukum Islam membagi kekuatan tingkatan warna darah dari yang paling kuat hingga yang paling lemah untuk menyelesaikan status istihadhah:</p>
+            <ul>
+                <li><span class="color-swatch" style="background-color: #4a0000;"></span> <strong>Hitam Pekat &amp; Kental:</strong> Tingkatan darah tertinggi (Sangat Kuat).</li>
+                <li><span class="color-swatch" style="background-color: #b30000;"></span> <strong>Merah Tua:</strong> Tingkatan darah normal (Kuat).</li>
+                <li><span class="color-swatch" style="background-color: #ff6666;"></span> <strong>Merah Muda / Encer:</strong> Tingkatan darah rendah (Lemah).</li>
+                <li><span class="color-swatch" style="background-color: #cc9900;"></span> <strong>Kuning / Keruh / Flek:</strong> Tingkatan darah terendah (Sangat Lemah).</li>
+            </ul>
+
+            <h3>3. Structure Kolom Kalender Siklus Bulanan</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Kolom Kalender</th>
+                        <th>Penjelasan Fungsi Penggunaan Kolom</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tanggal, Bulan, Tahun</strong></td>
+                        <td>Mencatat penanggalan harian asli untuk penentuan akurat masa awal dan akhir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hari Ke- (Siklus)</strong></td>
+                        <td>Penghitung hari kumulatif agar pengguna tahu kapan tanggal kritis hari ke-15 akan terlewati.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Label Status Fikih</strong></td>
+                        <td>Kategori harian otomatis yang memisahkan status antara Haid, Istihadhah, atau Suci.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Keterangan Ibadah</strong></td>
+                        <td>Petunjuk langsung mengenai kewajiban shalat fardhu dan puasa.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- BAGIAN B: PEMBAHASAN LENGKAP WANITA NIFAS (PASCA MELAHIRKAN)      -->
+    <!-- ================================================================= -->
+    <div class="section-title" style="background-color: var(--nifas-color);">
+        <h2 style="margin:0; text-align:left;">BAGIAN B: PENJELASAN KHUSUS WANITA NIFAS (PASCA MELAHIRKAN)</h2>
+    </div>
+
+    <div class="card card-nifas">
+        <div class="card-body">
+            <h3>1. Pengertian Rentang Waktu Pembersihan Rahim</h3>
+            <ul>
+                <li><strong>Masa Nifas Normal:</strong> Umumnya wanita pasca melahirkan mengeluarkan darah nifas sekitar 40 hari penuh.</li>
+                <li><strong>Batas Maksimal Nifas:</strong> Paling lama rahim mengeluarkan darah nifas adalah 60 hari. Jika sudah masuk hari ke-61 darah masih keluar, maka itu divonis darah penyakit (Istihadhah Nifas).</li>
+            </ul>
+
+            <h3>2. Aturan Koreksi Jika Darah Keluar Melebihi 60 Hari</h3>
+            <p>Jika darah belum berhenti saat kalender melahirkan menunjukkan angka lewat 60 hari, penyelesaian hukumnya adalah:</p>
+            <ul>
+                <li>Masa dari hari ke-1 sampai hari ke-60 dikukuhkan tetap sebagai darah <span class="badge bg-nifas">Nifas</span> (Bebas ibadah).</li>
+                <li>Tepat pada hari ke-61, wanita tersebut <strong>kudu/wajib segera mandi besar</strong> untuk membersihkan status nifasnya, lalu <strong>wajib shalat</strong> menggunakan pembalut baru meskipun darah penyakitnya masih mengalir deras.</li>
+            </ul>
+
+            <h3>3. Struktur Kolom Kalender Pemulihan Nifas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Kolom Kalender</th>
+                        <th>Penjelasan Fungsi Penggunaan Kolom</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tanggal, Bulan, Tahun</strong></td>
+                        <td>Mencatat hari masehi sejak operasi atau persalinan normal bayi dimulai.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hari Ke- (Pasca Melahirkan)</strong></td>
+                        <td>Penghitung angka hari untuk memantau titik tengah (hari ke-40) dan batas maksimal (hari ke-60).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Notifikasi Mandi Besar</strong></td>
+                        <td>Pengingat instan di kolom tanggalan saat darah terdeteksi mengering bersih.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- BAGIAN C: PEMBAHASAN LENGKAP DARAH ISTIHADHAH (DARAH PENYAKIT)    -->
+    <!-- ================================================================= -->
+    <div class="section-title" style="background-color: var(--istihadhah-color);">
+        <h2 style="margin:0; text-align:left;">BAGIAN C: KUPAS TUNTAS FIKIH DARAH ISTIHADHAH (DARAH PENYAKIT)</h2>
+    </div>
+
+    <div class="card card-istihadhah">
+        <div class="card-body">
+            <h3>1. Definisi & Waktu Terjadinya Istihadhah</h3>
+            <p>Darah Istihadhah adalah darah penyakit yang keluar dari urat di ujung rahim luar (bukan dari dalam rahim bagian dalam tempat haid). Waktu terjadinya antara lain:</p>
+            <ul>
+                <li><strong>Kurang Dari Batas Minimal:</strong> Darah yang keluar **kurang dari 24 jam (1 hari penuh)** dalam siklus bulanan wanita.</li>
+                <li><strong>Siklus Bulanan Terlalu Lama:</strong> Darah yang terus keluar pada hari ke-16 dan seterusnya (melebihi batas maksimal haid 15 hari).</li>
+                <li><strong>Masa Nifas Melampaui Batas:</strong> Darah yang terus keluar pada hari ke-61 dan seterusnya (melebihi batas maksimal nifas 60 hari).</li>
+                <li><strong>Sebelum Batas Minimal Suci:</strong> Darah yang keluar kembali padahal masa suci di antara dua haid belum genap 15 hari penuh.</li>
+            </ul>
+
+            <h3>2. Tingkatan & Warna Darah Istihadhah Berdasarkan Kekuatan</h3>
+            <p>Dalam bab <i>Tamyiz</i> (pembedaan darah), warna darah sangat menentukan hukum ibadah wanita yang mengalami istihadhah. Urutan dari yang paling kuat hingga yang paling lemah adalah:</p>
+            <ul>
+                <li><span class="color-swatch" style="background-color: #4a0000;"></span> <strong>Hitam (Sangat Kuat):</strong> Kental, pekat, berbau khas menyengat.</li>
+                <li><span class="color-swatch" style="background-color: #b30000;"></span> <strong>Merah (Kuat):</strong> Sifat darah segar normal pada umumnya.</li>
+                <li><span class="color-swatch" style="background-color: #ff6666;"></span> <strong>Sakar (Merah Muda/Encer):</strong> Berwarna jingga atau merah muda cair.</li>
+                <li><span class="color-swatch" style="background-color: #cc9900;"></span> <strong>Kuning (Lemah):</strong> Cairan berwarna kekuningan encer.</li>
+                <li><span class="color-swatch" style="background-color: #dddddd;"></span> <strong>Keruh / Kudrah (Sangat Lemah):</strong> Cairan kelabu keputihan/flek samar.</li>
+            </ul>
+
+            <h3>3. Pembagian 7 Kondisi Wanita Istihadhah (Mustahadhah)</h3>
+            <p>Penyelesaian hukum ibadah bagi wanita istihadhah dibagi menjadi tujuh kondisi utama dalam kitab fikih:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kategori Kondisi Wanita</th>
+                        <th>Penjelasan Hukum & Cara Menghitung Durasi Sah Haid-nya</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Mubtada’ah Mumayyizah</strong></td>
+                        <td>Baru pertama kali haid dan keluar darah melebihi 15 hari, namun ia bisa membedakan darah kuat dan lemah. <i>Hukumnya: Darah kuat = Haid, Darah lemah = Istihadhah.</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Mubtada’ah Ghairu Mumayyizah</strong></td>
+                        <td>Baru pertama kali haid dan langsung melebihi 15 hari, serta warna darahnya sama semua (tidak bisa dibedakan). <i>Hukumnya: Haid dihitung 1 hari 1 malam, sisanya istihadhah.</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Mu’tadah Mumayyizah</strong></td>
+                        <td>Sudah punya kebiasaan rutin bulanan, lalu terjadi istihadhah dan darahnya bervariasi. <i>Hukumnya: Sifat darah kuat = Haid (bukan berdasarkan adat/kebiasaan lamanya).</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Mu’tadah Ghairu Mumayyizah Dzakinah</strong></td>
+                        <td>Sudah punya kebiasaan bulanan, darahnya sewarna (tidak bisa dibedakan), namun ia ingat tanggal dan durasi kebiasaannya. <i>Hukumnya: Haid dikembalikan ke durasi adatnya.</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Mu’tadah Ghairu Mumayyizah Nasiyah</strong></td>
+                        <td>Sama seperti nomor 4, tapi dia lupa sama sekali jadwal tanggal dan durasi kebiasaan normalnya. Kondisi ini disebut juga <i>Mutahayyirah المطلقة</i> (kebingungan total). <i>Hukumnya: Wajib ikhtiyat (hati-hati), tetap shalat namun diperlakukan seperti haid dalam hal larangan jima'.</i></td>
+                    </tr>
+                    <tr>
+                        <td><strong>6. Mutahayyirah Dzakinah Lil-Waqti Nasiyah Lil-Adad</strong></td>
+                        <td>Ingat kapan waktu mulai keluar darahnya (misal: tiap tanggal 1), tetapi lupa berapa jumlah hari kebiasaan normalnya.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>7. Mutahayyirah Dzakinah Lil-Adad Nasiyah Lil-Waqti</strong></td>
+                        <td>Ingat jumlah hari kebiasaan normalnya (misal: selalu 7 hari), tetapi lupa total kapan biasanya tanggal mulainya dalam bulan tersebut.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- BAGIAN D: ESTIMASI PERKIRAAN MASA / WAKTU SUBUR                   -->
+    <!-- ================================================================= -->
+    <div class="section-title" style="background-color: var(--subur-color);">
+        <h2 style="margin:0; text-align:left;">BAGIAN D: ESTIMASI PERKIRAAN MASA SUBUR (JENDELA OVULASI)</h2>
+    </div>
+
+    <div class="card card-subur">
+        <div class="card-body">
+            <h3>1. Kapan Perkiraan Masa Subur Terjadi?</h3>
+            <ul>
+                <li>Masa subur wanita sangat bergantung pada panjang siklus bulanan Anda (misal 28 hari, 30 hari).</li>
+                <li><strong>Titik Ovulasi (Pelepasan Sel Telur):</strong> Terjadi tepat **14 hari sebelum** taksiran hari haid berikutnya dimulai.</li>
+                <li><strong>Jendela Masa Subur Utama:</strong> Berlangsung kira-kira selama **5 hari sebelum ovulasi hingga 1 hari setelah ovulasi**. Hal ini karena sel sperma dapat bertahan hidup di dalam rahim selama 3-5 hari, sedangkan sel telur wanita hanya bertahan selama 24 jam setelah dilepaskan.</li>
+            </ul>
+
+            <h3>2. Tabel Estimasi Masa Subur Berdasarkan Siklus</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Panjang Siklus Bulanan</th>
+                        <th>Hari Terjadinya Masa Subur (Dihitung dari Hari ke-1 Haid Terakhir)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Siklus Pendek (21 Hari)</td>
+                        <td>Hari ke-5 sampai Hari ke-10</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Siklus Normal (28 Hari)</strong></td>
+                        <td><strong>Hari ke-12 sampai Hari ke-17 (Puncak subur di hari ke-14)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Siklus Panjang (35 Hari)</td>
+                        <td>Hari ke-19 sampai Hari ke-24</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT ENGINE (PROYEKSI & KALKULATOR TANGGAL OTOMATIS) -->
+<script>
+function formatTanggalIndo(dateObj) {
+    if (isNaN(dateObj.getTime())) return "-";
+    const opsi = { year: 'numeric', month: 'long', day: 'numeric' };
+    const waktu = dateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + " WIB";
+    return dateObj.toLocaleDateString('id-ID', opsi) + " pukul " + waktu;
+}
+
+function formatTglPendek(dateObj) {
+    if (isNaN(dateObj.getTime())) return "-";
+    const opsi = { year: 'numeric', month: 'short', day: 'numeric' };
+    return dateObj.toLocaleDateString('id-ID', opsi);
+}
+
+function hitungBebanShalat(jamStr) {
+    if (!jamStr) return { skrg: "", jama: "" };
+    const parts = jamStr.split(':');
+    const jam = parseInt(parts[0]);
+    
+    // Estimasi kasar waktu shalat fardhu di Indonesia pada umumnya
+    if (jam >= 5 && jam < 11) return { skrg: "Subuh", jama: "" };
+    if (jam >= 12 && jam < 15) return { skrg: "Dzuhur", jama: "Ashar" };
+    if (jam >= 15 && jam < 17) return { skrg: "Ashar", jama: "Dzuhur" };
+    if (jam >= 18 && jam < 19) return { skrg: "Maghrib", jama: "Isya'" };
+    if (jam >= 19 && jam < 24) return { skrg: "Isya'", jama: "Maghrib" };
+    return { skrg: "Isya'/Tahajjud", jama: "" };
+}
+
+function hitungOtomatis() {
+    const kategori = document.getElementById('input_kategori').value;
+    const tglMulaiStr = document.getElementById('input_tanggal').value;
+    const jamMulaiStr = document.getElementById('input_jam').value;
+    const lamaHari = parseFloat(document.getElementById('input_hari').value) || 0;
+    const jamSuciStr = document.getElementById('input_jam_suci').value;
+    
+    const warnaDarahHaid = document.getElementById('input_warna_haid');
+    const warnaDarahNifas = document.getElementById('input_warna_nifas');
+    const boxSiklus = document.getElementById('box_siklus');
+    const badge = document.getElementById('output_badge');
+    const wrapperKalender = document.getElementById('tabel_kalender_wrapper');
+    const kalenderBody = document.getElementById('kalender_body');
+    
+    if (kategori === 'nifas') {
+        boxSiklus.style.display = 'none';
+        warnaDarahHaid.disabled = true;
+        warnaDarahNifas.disabled = false;
+    } else {
+        boxSiklus.style.display = 'flex';
+        warnaDarahHaid.disabled = false;
+        warnaDarahNifas.disabled = true;
+    }
+
+    if (!tglMulaiStr || lamaHari <= 0) {
+        badge.className = "dynamic-badge bg-suci";
+        badge.innerHTML = "Menunggu Data Lengkap...";
+        document.getElementById('res_tgl_mulai').innerHTML = "-";
+        document.getElementById('res_tgl_suci').innerHTML = "-";
+        document.getElementById('res_analisis_darah').innerHTML = "-";
+        document.getElementById('res_masa_tubuh').innerHTML = "-";
+        document.getElementById('res_hukum_ibadah').innerHTML = "-";
+        document.getElementById('res_solusi').innerHTML = "-";
+        wrapperKalender.style.display = "none";
+        return;
+    }
+
+    // Menggabungkan tanggal dan jam mulai keluar darah
+    const tglMulai = new Date(tglMulaiStr + "T" + jamMulaiStr);
+    document.getElementById('res_tgl_mulai').innerHTML = formatTanggalIndo(tglMulai);
+
+    // Menghitung tanggal dan jam suci bersih
+    let tglSuciBersih = new Date(tglMulai);
+    // Tambah hari (bisa desimal, misal 0.5 hari = 12 jam)
+    const totalMilidetik = lamaHari * 24 * 60 * 60 * 1000;
+    tglSuciBersih = new Date(tglMulai.getTime() + totalMilidetik);
+    
+    // Timpa jam suci sesuai dengan isian user agar presisi
+    const partsSuci = jamSuciStr.split(':');
+    tglSuciBersih.setHours(parseInt(partsSuci[0]), parseInt(partsSuci[1]), 0, 0);
+    document.getElementById('res_tgl_suci').innerHTML = formatTanggalIndo(tglSuciBersih);
+
+    // ANALISIS TEKSTUR & WARNA DARAH SECARA KONDISIONAL
+    let teksWarna = "";
+    if (kategori === "haid") {
+        const valHaid = warnaDarahHaid.value;
+        if (valHaid === "hitam") teksWarna = "Sifat Darah Haid: <strong>Hitam & Kental</strong> (Kategori Darah Sangat Kuat).";
+        if (valHaid === "merah_tua") teksWarna = "Sifat Darah Haid: <strong>Merah Tua</strong> (Kategori Darah Kuat / Normal).";
+        if (valHaid === "merah_muda") teksWarna = "Sifat Darah Haid: <strong>Merah Muda & Encer</strong> (Kategori Darah Lemah).";
+        if (valHaid === "kuning") teksWarna = "Sifat Darah Haid: <strong>Kuning / Flek Keruh</strong> (Kategori Darah Sangat Lemah).";
+    } else {
+        const valNifas = warnaDarahNifas.value;
+        if (valNifas === "nifas_merah") teksWarna = "Sifat Darah Nifas: <strong>Merah Segar (Lochia Rubra)</strong>. Muncul pada hari ke 1-4 pasca melahirkan, berisi jaringan sisa plasenta.";
+        if (valNifas === "nifas_coklat") teksWarna = "Sifat Darah Nifas: <strong>Merah Kecoklatan (Lochia Sanguinolenta)</strong>. Normal muncul pada hari ke 4-7, sisa darah lama rahim.";
+        if (valNifas === "nifas_merah_muda") teksWarna = "Sifat Darah Nifas: <strong>Merah Muda / Serosa (Lochia Serosa)</strong>. Normal muncul pada hari ke 7-14, didominasi cairan serum tubuh.";
+        if (valNifas === "nifas_putih") teksWarna = "Sifat Darah Nifas: <strong>Putih Kekuningan (Lochia Alba)</strong>. Muncul pada minggu ke 2-6, penanda rahim hampir bersih total.";
+    }
+    document.getElementById('res_analisis_darah').innerHTML = teksWarna;
+
+    // Hitung analisis beban shalat fardhu saat suci
+    const shalatSuci = hitungBebanShalat(jamSuciStr);
+    let teksTanggunganShalat = `Saat Anda suci pada jam ${jamSuciStr}, Anda memiliki tanggungan wajib menjalankan shalat <strong>${shalatSuci.skrg}</strong>. `;
+    if (shalatSuci.jama !== "") {
+        teksTanggunganShalat += `Menurut sebagian besar pendapat ulama fiqih, Anda juga <strong>wajib meng-qadha shalat ${shalatSuci.jama}</strong> karena shalat ${shalatSuci.skrg} dan ${shalatSuci.jama} berada dalam satu rumpun waktu yang bisa dijama'.`;
+    }
+
+    // VARIABEL UNTUK GENERATOR JADWAL KALENDER LENGKAP
+    let statusPerHari = [];
+    let batasMaksimalFikih = (kategori === "haid") ? 15 : 60;
+    let totalHariKalender = Math.max(Math.ceil(lamaHari) + 2, batasMaksimalFikih + 2); 
+    // Batasi baris agar halaman tidak terlalu panjang jika data nifas banyak
+    if (totalHariKalender > 65) totalHariKalender = Math.ceil(lamaHari) + 3;
+
+    if (kategori === "haid") {
+        const siklus = parseInt(document.getElementById('input_siklus').value) || 28;
+        let infoMasa = "Rentang pengeluaran darah Anda saat ini adalah " + lamaHari + " hari. ";
+        
+        let tglSuburAwal = new Date(tglMulai);
+        tglSuburAwal.setDate(tglSuburAwal.getDate() + (siklus - 16));
+        let tglSuburAkhir = new Date(tglMulai);
+        tglSuburAkhir.setDate(tglSuburAkhir.getDate() + (siklus - 11));
+
+        if (lamaHari < 1) {
+            infoMasa += "Darah keluar <strong>kurang dari 24 jam</strong>. Ini dikukuhkan sebagai darah penyakit (Istihadhah).";
+        } else if (lamaHari >= 6 && lamaHari <= 8) {
+            infoMasa += "Jumlah hari ini adalah durasi yang <strong>Sangat Normal</strong> bagi rata-rata wanita.";
+        } else if (lamaHari <= 15) {
+            infoMasa += "Jumlah hari ini masih dalam batas <strong>Normal & Sah</strong> sebagai haid menurut hukum Islam.";
+        } else {
+            infoMasa += "Kondisi ini menunjukkan pengeluaran darah yang <strong>Tidak Normal</strong> karena melewati batas 15 hari.";
+        }
+        
+        infoMasa += "<br>🌸 <strong>Estimasi Jendela Masa Subur Depan:</strong> " + formatTanggalIndo(tglSuburAwal) + " s.d " + formatTanggalIndo(tglSuburAkhir) + " (Jika siklus bulanan Anda stabil " + siklus + " hari).";
+        document.getElementById('res_masa_tubuh').innerHTML = infoMasa;
+
+        // KONDISI 1: DARAH KURANG DARI 24 JAM (ISTIHADHAH SINGKAT)
+        if (lamaHari < 1) {
+            badge.className = "dynamic-badge bg-istihadhah";
+            badge.innerHTML = "STATUS: ISTIHADHAH (DARAH KURANG DARI 24 JAM)";
+            document.getElementById('res_hukum_ibadah').innerHTML = `
+                Darah tidak mencapai syarat minimal haid (24 jam). Status Anda tetap dianggap suci.<br><br>
+                <strong>Beban Ibadah:</strong><br>
+                * <strong>Wajib Meng-Qadha Shalat</strong> yang ditinggalkan selama waktu keluar darah singkat tersebut.<br>
+                * Puasa tetap sah (jika sedang berpuasa dan tidak membatalkannya).`;
+            document.getElementById('res_solusi').innerHTML = `
+                <div class="alert-box">⚠️ KOREKSI FIKIH: Darah Keluar Kurang Dari 24 Jam!</div>
+                <div class="solution-box">
+                    <strong>Cara Penyelesaian:</strong><br>
+                    Anda tidak perlu mandi wajib besar (cukup bersihkan area kewanitaan dan berwudhu). Segera cari tahu shalat apa saja yang terlewati selama jam keluar darah tadi, lalu <strong>wajib segera di-qadha (diganti) semuanya</strong>.
+                </div>`;
+            
+            // Isi Array Status Kalender
+            statusPerHari.push({ hari: 1, status: "Istihadhah", bg: "var(--istihadhah-color)", ibadah: "Wajib Shalat (Qadha yang terlewat) & Sah Puasa" });
+            for(let i=2; i<=5; i++) {
+                statusPerHari.push({ hari: i, status: "Suci Bersih", bg: "#2980b9", ibadah: "Wajib Shalat Fardhu & Sah Puasa" });
+            }
+        }
+        // KONDISI 2: HAID SAH (1 SAMPAI 15 HARI)
+        else if (lamaHari <= 15) {
+            badge.className = "dynamic-badge bg-haid";
+            badge.innerHTML = "STATUS: ANDA BERADA DALAM MASA HAID";
+            document.getElementById('res_hukum_ibadah').innerHTML = `
+                <strong>Haram (Dilarang)</strong> melakukan shalat dan puasa.<br><br>
+                <strong>Aturan Qadha Setelah Suci:</strong><br>
+                * <strong>Puasa Ramadhan:</strong> WAJIB DI-QADHA di hari lain.<br>
+                * <strong>Shalat Fardhu:</strong> Tidak perlu di-qadha selama masa haid, KECUALI ${teksTanggunganShalat}`;
+            document.getElementById('res_solusi').innerHTML = "Darah keluar di bawah batas 15 hari. Penyelesaiannya simpel: Tunggu darah benar-benar berhenti mengering, lalu lakukan mandi wajib untuk bersuci dan dirikan shalat.";
+            
+            // Isi Array Status Kalender
+            let totalHariBulat = Math.ceil(lamaHari);
+            for(let i=1; i<=17; i++) {
+                if(i <= totalHariBulat) {
+                    statusPerHari.push({ hari: i, status: "Haid", bg: "var(--haid-color)", ibadah: "Haram Shalat & Puasa (Wajib Qadha Puasa Nanti)" });
+                } else if(i === totalHariBulat + 1) {
+                    statusPerHari.push({ hari: i, status: "Mulai Suci", bg: "var(--suci-color); color:#333;", ibadah: "Mandi Wajib! Cek beban harian: " + shalatSuci.skrg });
+                } else {
+                    statusPerHari.push({ hari: i, status: "Suci Bersih", bg: "#2980b9", ibadah: "Wajib Shalat Fardhu & Sah Puasa" });
+                }
+            }
+        } 
+        // KONDISI 3: LEBIH DARI 15 HARI (ISTIHADHAH BULANAN)
+        else {
+            const tglIstihadhahMulai = new Date(tglMulai.getTime() + (15 * 24 * 60 * 60 * 1000));
+            badge.className = "dynamic-badge bg-istihadhah";
+            badge.innerHTML = "STATUS KOREKSI: ANDA MENGALAMI ISTIHADHAH";
+            document.getElementById('res_hukum_ibadah').innerHTML = `
+                Hari ke-1 s.d hari ke-15 dihukum Haid (Haram ibadah). Memasuki hari ke-16 hukumnya <strong>WAJIB kembali Shalat & Puasa</strong>.<br><br>
+                <strong>Aturan Qadha Setelah Suci:</strong><br>
+                * <strong>Puasa Ramadhan:</strong> Hanya meng-Qadha puasa pada hari ke 1-15 saja. Puasa pada hari ke-16 ke atas wajib dijalankan dan sah.<br>
+                * <strong>Shalat Fardhu:</strong> Shalat pada hari ke-1 s.d 15 bebas dari qadha. Namun seluruh shalat sejak hari ke-16 s.d hari ke-${Math.ceil(lamaHari)} wajib didirikan (jika terlewat karena mengira masih haid, maka <strong>wajib di-qadha total</strong>).`;
+            document.getElementById('res_solusi').innerHTML = `
+                <div class="alert-box">⚠️ PERINGATAN KOREKSI FIKIH: Darah Keluar Melebihi Batas Maksimal 15 Hari!</div>
+                <div class="solution-box">
+                    <strong>Cara Penyelesaian Transisi Waktu:</strong><br>
+                    Tepat pada <strong>${formatTanggalIndo(tglIstihadhahMulai)} (Hari ke-16 sejak awal keluar darah)</strong>, Anda sudah resmi memasuki masa Istihadhah. <br><br>
+                    Anda <strong>WAJIB MANDI BESAR</strong> pada jam tersebut untuk menyuci status haid 15 hari pertama. Selanjutnya, bersihkan area kewanitaan, pakai pembalut, berwudhu setiap masuk waktu shalat fardhu, and <strong>wajib tetap shalat/puasa</strong> meskipun darah masih mengalir deras.
+                </div>`;
+            
+            // Isi Array Status Kalender
+            let totalHariBulat = Math.ceil(lamaHari);
+            for(let i=1; i<=totalHariBulat + 2; i++) {
+                if(i <= 15) {
+                    statusPerHari.push({ hari: i, status: "Haid", bg: "var(--haid-color)", ibadah: "Haram Shalat & Puasa" });
+                } else if(i === 16) {
+                    statusPerHari.push({ hari: i, status: "Transisi Istihadhah", bg: "orange", ibadah: "Wajib Mandi Besar Hari Ini! Mulai Shalat" });
+                } else if(i <= totalHariBulat) {
+                    statusPerHari.push({ hari: i, status: "Istihadhah", bg: "var(--istihadhah-color)", ibadah: "Wajib Shalat (Gunakan pembalut & wudhu tiap waktu)" });
+                } else if(i === totalHariBulat + 1) {
+                    statusPerHari.push({ hari: i, status: "Mulai Suci", bg: "var(--suci-color); color:#333;", ibadah: "Bersih Total, Jalankan Shalat: " + shalatSuci.skrg });
+                } else {
+                    statusPerHari.push({ hari: i, status: "Suci Bersih", bg: "#2980b9", ibadah: "Wajib Shalat Fardhu & Sah Puasa" });
+                }
+            }
+        }
+    } else {
+        // PERHITUNGAN NIFAS
+        let infoMasaNifas = "Rentang pengeluaran darah pasca melahirkan Anda adalah " + lamaHari + " hari. ";
+        if (lamaHari <= 40) {
+            infoMasaNifas += "Kondisi ini termasuk durasi <strong>Umumnya Wanita Melahirkan</strong> (rata-rata 40 hari).";
+        } else if (lamaHari <= 60) {
+            infoMasaNifas += "Jumlah hari ini masih dalam koridor batas <strong>Normal Maksimal Nifas</strong> menurut hukum Islam.";
+        } else {
+            infoMasaNifas += "Kondisi pengeluaran darah pasca melahirkan ini <strong>Tidak Normal</strong> karena telah melampaui 60 hari.";
+        }
+        document.getElementById('res_masa_tubuh').innerHTML = infoMasaNifas;
+
+        if (lamaHari <= 60) {
+            badge.className = "dynamic-badge bg-nifas";
+            badge.innerHTML = "STATUS: ANDA BERADA DALAM MASA NIFAS";
+            document.getElementById('res_hukum_ibadah').innerHTML = `
+                <strong>Haram (Dilarang)</strong> melaksanakan shalat fardhu dan puasa.<br><br>
+                <strong>Aturan Qadha:</strong><br>
+                * Puasa Ramadhan wajib di-qadha nanti. Shalat fardhu selama nifas gugur (tidak di-qadha), KECUALI ${teksTanggunganShalat}`;
+            document.getElementById('res_solusi').innerHTML = "Darah keluar di bawah batas 60 hari. Tunggu darah nifas berhenti total (kering), lalu segera lakukan mandi wajib Janabah untuk kembali bersuci.";
+            
+            // Isi Array Status Kalender Nifas Normal
+            let totalHariBulat = Math.ceil(lamaHari);
+            for(let i=1; i<=totalHariBulat + 2; i++) {
+                if(i <= totalHariBulat) {
+                    statusPerHari.push({ hari: i, status: "Nifas", bg: "var(--nifas-color)", ibadah: "Haram Shalat & Puasa (Bebas beban qadha shalat)" });
+                } else if(i === totalHariBulat + 1) {
+                    statusPerHari.push({ hari: i, status: "Mulai Suci", bg: "var(--suci-color); color:#333;", ibadah: "Wajib Mandi Janabah! Mulai Shalat: " + shalatSuci.skrg });
+                } else {
+                    statusPerHari.push({ hari: i, status: "Suci Bersih", bg: "#2980b9", ibadah: "Wajib Shalat Fardhu & Sah Puasa" });
+                }
+            }
+        } else {
+            const tglIstihadhahNifasMulai = new Date(tglMulai.getTime() + (60 * 24 * 60 * 60 * 1000));
+            badge.className = "dynamic-badge bg-istihadhah";
+            badge.innerHTML = "STATUS KOREKSI: ANDA MENGALAMI ISTIHADHAH NIFAS";
+            document.getElementById('res_hukum_ibadah').innerHTML = `
+                Hari ke-1 s.d hari ke-60 dihukum Nifas (Bebas ibadah). Memasuki hari ke-61 dan seterusnya hukumnya <strong>WAJIB kembali Shalat & Puasa</strong>.<br><br>
+                <strong>Aturan Qadha:</strong><br>
+                * Wajib meng-qadha puasa Ramadhan yang dilewati pada hari ke 1-60 saja. Seluruh shalat dari hari ke-61 dan seterusnya wajib dikerjakan/di-qadha jika sempat ditinggalkan.`;
+            document.getElementById('res_solusi').innerHTML = `
+                <div class="alert-box">⚠️ PERINGATAN KOREKSI FIKIH: Darah Nifas Melampaui Batas Maksimal 60 Hari!</div>
+                <div class="solution-box">
+                    <strong>Cara Penyelesaian:</strong><br>
+                    Tepat pada <strong>${formatTanggalIndo(tglIstihadhahNifasMulai)} (Hari ke-61 pasca persalinan)</strong>, Anda <strong>WAJIB MANDI BESAR</strong> satu kali untuk membersihkan status nifas 60 hari yang lalu. <br><br>
+                    Selanjutnya, Anda dihukum sebagai wanita suci yang sedang sakit (Istihadhah). Wajib mendirikan shalat dan puasa kembali dengan tata cara bersuci khusus setiap masuk waktu shalat.
+                </div>`;
+            
+            // Isi Array Status Kalender Nifas Istihadhah
+            let totalHariBulat = Math.ceil(lamaHari);
+            for(let i=1; i<=totalHariBulat + 2; i++) {
+                if(i <= 60) {
+                    statusPerHari.push({ hari: i, status: "Nifas", bg: "var(--nifas-color)", ibadah: "Haram Shalat & Puasa" });
+                } else if(i === 61) {
+                    statusPerHari.push({ hari: i, status: "Transisi Nifas", bg: "orange", ibadah: "Wajib Mandi Besar Hari Ini! Mulai Shalat Kembali" });
+                } else if(i <= totalHariBulat) {
+                    statusPerHari.push({ hari: i, status: "Istihadhah Nifas", bg: "var(--istihadhah-color)", ibadah: "Wajib Shalat (Darah penyakit, pakai pembalut)" });
+                } else if(i === totalHariBulat + 1) {
+                    statusPerHari.push({ hari: i, status: "Mulai Suci", bg: "var(--suci-color); color:#333;", ibadah: "Rahim Bersih Total, Jalankan Shalat: " + shalatSuci.skrg });
+                } else {
+                    statusPerHari.push({ hari: i, status: "Suci Bersih", bg: "#2980b9", ibadah: "Wajib Shalat Fardhu & Sah Puasa" });
+                }
+            }
+        }
+    }
+
+    // GENERATE KONTEN HTML KE DALAM TABEL KALENDER VISUAL
+    let htmlKalender = "";
+    let totalHariBulat = Math.ceil(lamaHari);
+
+    statusPerHari.forEach((item) => {
+        let tglLoop = new Date(tglMulai);
+        tglLoop.setDate(tglLoop.getDate() + (item.hari - 1));
+        
+        let stringJamRange = "";
+        if (item.hari === 1) {
+            stringJamRange = `Jam ${jamMulaiStr} s.d 24:00`;
+        } else if (item.hari === totalHariBulat) {
+            stringJamRange = `Jam 00:00 s.d ${jamSuciStr}`;
+        } else if (item.hari === totalHariBulat + 1) {
+            stringJamRange = `Jam ${jamSuciStr} s.d Seterusnya`;
+        } else if (item.hari > totalHariBulat + 1) {
+            stringJamRange = "Full 24 Jam";
+        } else {
+            stringJamRange = "Full 24 Jam";
+        }
+
+        htmlKalender += `
+            <tr>
+                <td style="text-align:center; font-weight:bold;">${item.hari}</td>
+                <td>${formatTglPendek(tglLoop)}</td>
+                <td style="color:#555;">${stringJamRange}</td>
+                <td style="text-align:center;"><span class="status-cell" style="background:${item.bg}">${item.status}</span></td>
+                <td style="font-size:0.8rem; color:#2c3e50;">${item.ibadah}</td>
+            </tr>
+        `;
+    });
+
+    kalenderBody.innerHTML = htmlKalender;
+    wrapperKalender.style.display = "block";
+}
+
+window.onload = function() {
+    hitungOtomatis();
+};
+</script>
+
+</body>
+</html>
