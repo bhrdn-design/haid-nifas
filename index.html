@@ -315,6 +315,16 @@
             min-width: 80px;
             text-align: center;
         }
+
+        /* Footer Copyright */
+        .footer-copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--primary-color);
+            font-weight: bold;
+            border-top: 1px solid var(--accent-pink);
+        }
     </style>
 </head>
 <body>
@@ -323,7 +333,6 @@
 
     <h1>KALENDER HAID & NIFAS WANITA</h1>
 
-    <!-- PANEL SIMULASI INTERAKTIF DAN PROYEKSI STATUS -->
     <div class="interactive-panel">
         <h3 style="margin-top:0; color: var(--primary-color); border-bottom: 2px solid var(--accent-pink); padding-bottom: 8px;">
             🔍 Kolom Penentuan &amp; Cek Hasil Otomatis Wanita
@@ -377,7 +386,6 @@
             </div>
         </div>
 
-        <!-- OUTPUT PROYEKSI REAL-TIME -->
         <div class="analysis-box">
             <div class="analysis-header">📋 Lembar Kesimpulan Hasil Pemeriksaan Harian</div>
             <div id="output_badge_container">
@@ -409,7 +417,6 @@
                 <div id="res_solusi" style="margin-top: 5px; color: #333;">-</div>
             </div>
 
-            <!-- BAGIAN TAMBAHAN: TABEL JADWAL KALENDER LENGKAP -->
             <div class="calendar-section" id="tabel_kalender_wrapper" style="display:none;">
                 <div class="calendar-title">📅 Rincian Jadwal Kalender &amp; Estimasi Waktu Berdasarkan Jam</div>
                 <div style="overflow-x:auto;">
@@ -424,8 +431,7 @@
                             </tr>
                         </thead>
                         <tbody id="kalender_body">
-                            <!-- Baris diisi dinamis via Javascript -->
-                        </tbody>
+                            </tbody>
                     </table>
                 </div>
             </div>
@@ -433,9 +439,6 @@
     </div>
 
 
-    <!-- ================================================================= -->
-    <!-- BAGIAN A: PEMBAHASAN LENGKAP WANITA HAID & ISTIHADHAH             -->
-    <!-- ================================================================= -->
     <div class="section-title">
         <h2 style="margin:0; text-align:left;">BAGIAN A: PENJELASAN UNTUK WANITA HAID &amp; ISTIHADHAH</h2>
     </div>
@@ -489,9 +492,6 @@
     </div>
 
 
-    <!-- ================================================================= -->
-    <!-- BAGIAN B: PEMBAHASAN LENGKAP WANITA NIFAS (PASCA MELAHIRKAN)      -->
-    <!-- ================================================================= -->
     <div class="section-title" style="background-color: var(--nifas-color);">
         <h2 style="margin:0; text-align:left;">BAGIAN B: PENJELASAN KHUSUS WANITA NIFAS (PASCA MELAHIRKAN)</h2>
     </div>
@@ -538,9 +538,6 @@
     </div>
 
 
-    <!-- ================================================================= -->
-    <!-- BAGIAN C: PEMBAHASAN LENGKAP DARAH ISTIHADHAH (DARAH PENYAKIT)    -->
-    <!-- ================================================================= -->
     <div class="section-title" style="background-color: var(--istihadhah-color);">
         <h2 style="margin:0; text-align:left;">BAGIAN C: KUPAS TUNTAS FIKIH DARAH ISTIHADHAH (DARAH PENYAKIT)</h2>
     </div>
@@ -610,9 +607,6 @@
     </div>
 
 
-    <!-- ================================================================= -->
-    <!-- BAGIAN D: ESTIMASI PERKIRAAN MASA / WAKTU SUBUR                   -->
-    <!-- ================================================================= -->
     <div class="section-title" style="background-color: var(--subur-color);">
         <h2 style="margin:0; text-align:left;">BAGIAN D: ESTIMASI PERKIRAAN MASA SUBUR (JENDELA OVULASI)</h2>
     </div>
@@ -654,7 +648,10 @@
 
 </div>
 
-<!-- JAVASCRIPT ENGINE (PROYEKSI & KALKULATOR TANGGAL OTOMATIS) -->
+<footer class="footer-copyright">
+    Copyright : M. Sholeh
+</footer>
+
 <script>
 function formatTanggalIndo(dateObj) {
     if (isNaN(dateObj.getTime())) return "-";
